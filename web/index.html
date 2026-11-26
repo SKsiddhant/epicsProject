@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TerraAI — AI Soil & Precision Fertilizer Intelligence Platform</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="day">
+
+  <!-- =========================================================================
+       BACKGROUND CANVAS & PARTICLES (FIREFLIES & STARS & FLUID CURSOR)
+  ========================================================================= -->
+  <canvas id="fluidCanvas" class="fluid-canvas"></canvas>
+  <div id="pageStars" class="page-stars"></div>
+  <div id="firefliesContainer" class="fireflies-layer"></div>
+
+  <!-- =========================================================================
+       NAVIGATION BAR
+  ========================================================================= -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-icon">🌱</span>
+        <div class="brand-text">
+          <span class="brand-title">TerraAI</span>
+          <span class="brand-badge">Agri-Vision v2.0</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#hero">Overview</a>
+        <a href="#vision-lab">Soil Vision AI</a>
+        <a href="#recommender">Fertilizer Engine</a>
+        <a href="#globe-section">3D Earth Explorer</a>
+        <a href="#iot-section">IoT Telemetry</a>
+        <a href="#impact">EPICS Research</a>
+      </nav>
+
+      <!-- Diurnal Agro-Photoperiod Switcher (Animation from Toggle Button) -->
+      <div class="nav-toggle-wrap" title="Toggle Diurnal Agricultural Mode (Day / Night)">
+        <span class="toggle-mode-icon" id="toggleModeIcon">☀️</span>
+        <button class="switch" id="switchBtn" aria-label="Toggle photoperiod">
+          <div class="stars-track" id="starsTrack"></div>
+          <div class="birds">
+            <svg class="bird" viewBox="0 0 14 8"><path d="M0 6 Q7 -2 14 6 Q7 3 0 6Z"/></svg>
+            <svg class="bird" viewBox="0 0 14 8"><path d="M0 6 Q7 -2 14 6 Q7 3 0 6Z"/></svg>
+          </div>
+          <div class="knob"><div class="sun-rays"></div></div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       INFINITE SCROLL VELOCITY MARQUEE (From Portfolio ScrollVelocity)
+  ========================================================================= -->
+  <div class="scroll-velocity-wrapper">
+    <div class="scroll-velocity-track">
+      <span>🌱 TERRA-AI PRECISION AGRICULTURE • 📸 MULTI-SPECTRAL SOIL VISION • 🧪 98.93% FERTILIZER MATCH • 🌾 99.09% CROP PREDICTION • 📡 RS-485 MODBUS IOT • 🌿 REGENERATIVE BIOFERTILIZERS • 🌍 3D AGRO-EARTH GEOGRAPHY • 🔬 MUNSELL COLOR REFLECTANCE •&nbsp;</span>
+      <span>🌱 TERRA-AI PRECISION AGRICULTURE • 📸 MULTI-SPECTRAL SOIL VISION • 🧪 98.93% FERTILIZER MATCH • 🌾 99.09% CROP PREDICTION • 📡 RS-485 MODBUS IOT • 🌿 REGENERATIVE BIOFERTILIZERS • 🌍 3D AGRO-EARTH GEOGRAPHY • 🔬 MUNSELL COLOR REFLECTANCE •&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       HERO SECTION WITH ANIMATED INTERACTIVE PULL-STRING LAMP
+  ========================================================================= -->
+  <section class="hero-section" id="hero">
+    <div class="hero-grid">
+      
+      <!-- Left: Introduction & Highlights -->
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>EPICS Engineering & Precision Agriculture Project</span>
+        </div>
+        <h1 class="hero-heading">
+          AI-Based Fertilizer & Soil Nutrient <span class="gradient-text">Intelligence</span> System
+        </h1>
+        <p class="hero-subtext">
+          Next-generation agro-ecological decision engine synthesizing computer vision soil photo analysis, 
+          99.09% accuracy crop prediction, and ICAR-guided chemical & organic fertilizer dosage optimization.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#vision-lab" class="btn btn-primary">
+            <span>📸 Analyze Soil Photo</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#recommender" class="btn btn-secondary">
+            <span>🧪 Calculate Fertilizer Dose</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">99.09%</span>
+            <span class="stat-label">Crop Model Accuracy</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">98.93%</span>
+            <span class="stat-label">Fertilizer Formulation Match</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">30-45%</span>
+            <span class="stat-label">Fertilizer Wastage Reduction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Animated Lamp (From Animated Lamp Login) -->
+      <div class="hero-interactive-lamp">
+        <div class="lamp-card-wrapper">
+          <div class="lamp-stage" id="lampStage">
+            <div class="room-light" id="roomLight"></div>
+
+            <div class="lamp-container">
+              <div class="lamp-glow" id="lampGlow"></div>
+              <div class="lamp-head"></div>
+              <div class="light-beam" id="lightBeam"></div>
+              <div class="lamp-stem"></div>
+              <div class="lamp-base"></div>
+              <div class="desk-surface"></div>
+
+              <!-- Interactive Pull String SVG -->
+              <svg class="string-svg" aria-hidden="true">
+                <path id="stringPath" d="M 0 0 L 0 75"></path>
+              </svg>
+              <div class="string-handle" id="stringHandle" title="Drag down to pull cord!"></div>
+              <div class="pull-tooltip" id="pullTooltip">↕ Pull cord to toggle research lamp</div>
+            </div>
+
+            <!-- Illuminated Mini Agronomy Card -->
+            <div class="lamp-info-card glass-panel" id="lampInfoCard">
+              <div class="card-status-badge">
+                <span class="badge-dot"></span>
+                <span id="lampStatusText">Research Lamp Active • Desk Illuminated</span>
+              </div>
+              <h3>🌱 Smart Agro-Terminal</h3>
+              <p>Soil diagnostics calibrated to Indian Council of Agricultural Research (ICAR) & FAO standards.</p>
+              <div class="mini-metrics">
+                <div><span>Primary NPK:</span> <b>Active</b></div>
+                <div><span>Spectral Vision:</span> <b>Ready</b></div>
+                <div><span>IoT Telemetry:</span> <b>Modbus RTU</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       DIURNAL CYCLE STATUS BAR
+  ========================================================================= -->
+  <div class="diurnal-banner">
+    <div class="diurnal-container">
+      <div class="diurnal-icon" id="diurnalBannerIcon">☀️</div>
+      <div class="diurnal-info">
+        <h4 id="diurnalTitle">Diurnal Photoperiod Phase: <strong>Daytime Transpiration Pull</strong></h4>
+        <p id="diurnalDesc">Stomata are open under solar irradiation. Transpiration pull accelerates Nitrate (NO₃⁻) uptake through root xylem. Recommended window for irrigation and basal fertilizer application.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SECTION 1: COMPUTER VISION SOIL PHOTO ANALYSIS LAB
+  ========================================================================= -->
+  <section class="section" id="vision-lab">
+    <div class="section-header">
+      <span class="section-tag">Computer Vision Diagnostic</span>
+      <h2>📸 Soil Photo Analysis & Multi-Spectral Classification</h2>
+      <p>Upload a soil photo or select a reference specimen. The computer vision model extracts color moments across RGB, HSV, and CIELAB spaces, organic carbon darkness, and grain texture.</p>
+    </div>
+
+    <div class="grid-2col">
+      <!-- Input Column -->
+      <div class="panel glass-panel">
+        <div class="panel-header">
+          <h3>📤 Soil Image Input</h3>
+          <span class="badge">JPG / PNG / WEBP</span>
+        </div>
+
+        <!-- Sample Specimen Picker -->
+        <div class="form-group">
+          <label>Or pick a reference soil specimen:</label>
+          <div class="sample-pills">
+            <button class="sample-btn active" data-specimen="black">Black Cotton Soil (Regur)</button>
+            <button class="sample-btn" data-specimen="red">Red Laterite Soil</button>
+            <button class="sample-btn" data-specimen="loamy">Loamy Alluvial Soil</button>
+            <button class="sample-btn" data-specimen="clayey">Clayey Heavy Soil</button>
+            <button class="sample-btn" data-specimen="sandy">Sandy Arid Soil</button>
+          </div>
+        </div>
+
+        <!-- Upload Drop Zone -->
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon">📷</div>
+          <h4>Drag & Drop your field soil photo</h4>
+          <p>or click to browse from device</p>
+          <input type="file" id="soilFileInput" accept="image/*" style="display:none">
+        </div>
+
+        <!-- Image Preview Frame -->
+        <div class="image-preview-wrapper" id="imagePreviewWrapper">
+          <img id="imagePreview" src="/data/sample_soils/black_soil.jpg" alt="Soil Specimen Preview">
+          <div class="preview-overlay" id="previewOverlay">Analyzing specimen...</div>
+        </div>
+      </div>
+
+      <!-- Result Column -->
+      <div class="panel glass-panel">
+        <div class="panel-header">
+          <h3>🔬 Pedological Analysis Results</h3>
+          <span class="badge success" id="visionStatusBadge">Verified Model</span>
+        </div>
+
+        <div class="result-banner" id="visionResultBanner">
+          <div class="res-title-row">
+            <h4>Identified Soil Class: <strong id="detectedSoilClass">Black Soil</strong></h4>
+            <span class="confidence-pill" id="detectedSoilConf">100.0% Match</span>
+          </div>
+          <p id="soilDescText">Regur / Black cotton soil. Rich in montmorillonite clay, calcium, and magnesium. High water-retention capacity; prone to nitrogen deficiency.</p>
+        </div>
+
+        <!-- Spectral & Texture Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="m-label">Dominant Color Swatch</span>
+            <div class="swatch-row">
+              <div class="color-box" id="dominantColorBox" style="background-color: #332e2d;"></div>
+              <span class="hex-label" id="dominantColorHex">#332e2d</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Soil Texture</span>
+            <b class="m-val" id="soilTextureVal">Coarse / Granular</b>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Estimated Organic Matter</span>
+            <b class="m-val" id="soilOrganicVal">1.2% - 2.5%</b>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Moisture Retention</span>
+            <b class="m-val" id="soilMoistVal">High (45-65%)</b>
+          </div>
+        </div>
+
+        <!-- Suitable Crops List -->
+        <div class="crops-rec-wrap">
+          <label>Optimal Suitable Crops for this Soil:</label>
+          <div class="crop-tags" id="cropTagsContainer">
+            <span class="crop-tag">Cotton</span>
+            <span class="crop-tag">Sugarcane</span>
+            <span class="crop-tag">Wheat</span>
+            <span class="crop-tag">Soybean</span>
+            <span class="crop-tag">Millets</span>
+          </div>
+        </div>
+
+        <!-- Transfer Button -->
+        <button class="btn btn-primary full-width" id="btnTransferToFertilizer">
+          <span>🌱 Apply Detected Soil to Fertilizer Calculator ➡️</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: SMART FERTILIZER & CROP RECOMMENDATION ENGINE
+  ========================================================================= -->
+  <section class="section" id="recommender">
+    <div class="section-header">
+      <span class="section-tag">Agronomic Decision Support</span>
+      <h2>🧪 Precision Fertilizer Dosage & Crop Suitability Engine</h2>
+      <p>Configure soil test values, field micro-climate, and land area to calculate exact chemical fertilizer formulations, commercial 50kg bag counts, split schedules, and bio-fertilizer alternatives.</p>
+    </div>
+
+    <div class="grid-2col">
+      <!-- Sliders & Inputs -->
+      <div class="panel glass-panel">
+        <div class="panel-header">
+          <h3>📥 Field & Soil Test Parameters</h3>
+          <span class="badge" id="activeSoilBadge">Soil: Black</span>
+        </div>
+
+        <form id="fertilizerForm" onsubmit="handleRecSubmit(event)">
+          <div class="form-row">
+            <div class="form-group col-half">
+              <label for="inputSoilType">Soil Classification</label>
+              <select id="inputSoilType" class="form-control">
+                <option value="Black" selected>Black Soil (Regur)</option>
+                <option value="Loamy">Loamy Alluvial Soil</option>
+                <option value="Clayey">Clayey Soil</option>
+                <option value="Red">Red Laterite Soil</option>
+                <option value="Sandy">Sandy Arid Soil</option>
+              </select>
+            </div>
+            <div class="form-group col-half">
+              <label for="inputCropType">Target Crop Variety</label>
+              <select id="inputCropType" class="form-control">
+                <option value="Wheat" selected>Wheat</option>
+                <option value="Paddy">Paddy / Rice</option>
+                <option value="Maize">Maize (Corn)</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Sugarcane">Sugarcane</option>
+                <option value="Tobacco">Tobacco</option>
+                <option value="Barley">Barley</option>
+                <option value="Millets">Millets / Sorghum</option>
+                <option value="Oil seeds">Oil seeds / Mustard</option>
+                <option value="Pulses">Pulses / Lentils</option>
+                <option value="Ground Nuts">Ground Nuts</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Soil Macronutrients -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Nitrogen (N) Content:</span>
+              <b id="valN">17.5 kg/ha</b>
+            </div>
+            <input type="range" id="sliderN" min="0" max="80" step="0.5" value="17.5" class="range-slider">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Phosphorous (P) Content:</span>
+              <b id="valP">22.5 kg/ha</b>
+            </div>
+            <input type="range" id="sliderP" min="0" max="80" step="0.5" value="22.5" class="range-slider">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Potassium (K) Content:</span>
+              <b id="valK">27.5 kg/ha</b>
+            </div>
+            <input type="range" id="sliderK" min="0" max="80" step="0.5" value="27.5" class="range-slider">
+          </div>
+
+          <!-- Environment -->
+          <div class="form-row">
+            <div class="slider-group col-half">
+              <div class="slider-header">
+                <span>Soil Moisture:</span>
+                <b id="valMoist">45%</b>
+              </div>
+              <input type="range" id="sliderMoist" min="10" max="90" step="1" value="45" class="range-slider">
+            </div>
+            <div class="slider-group col-half">
+              <div class="slider-header">
+                <span>Temperature:</span>
+                <b id="valTemp">26°C</b>
+              </div>
+              <input type="range" id="sliderTemp" min="10" max="48" step="0.5" value="26" class="range-slider">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="slider-group col-half">
+              <div class="slider-header">
+                <span>Humidity:</span>
+                <b id="valHum">65%</b>
+              </div>
+              <input type="range" id="sliderHum" min="20" max="95" step="1" value="65" class="range-slider">
+            </div>
+            <div class="form-group col-half">
+              <label for="inputAcres">Farm Land Area (Acres)</label>
+              <input type="number" id="inputAcres" min="0.25" max="100" step="0.25" value="2.0" class="form-control">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width" style="margin-top:14px;">
+            <span>⚡ Recalculate AI Recommendation</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Recommendation Output -->
+      <div class="panel glass-panel">
+        <div class="panel-header">
+          <h3>📋 Prescribed Agronomic Plan</h3>
+          <span class="badge success" id="recConfBadge">Confidence: 98.9%</span>
+        </div>
+
+        <!-- Recommendation Banner -->
+        <div class="fert-rec-banner" id="fertRecBanner">
+          <div class="fert-title-row">
+            <span>Recommended Formulation:</span>
+            <h2 id="recommendedFertName">Urea (46% N)</h2>
+          </div>
+          <p id="recommendedFertDesc">High-analysis nitrogenous fertilizer containing 46% N, ideal for rapid vegetative leaf and canopy growth.</p>
+        </div>
+
+        <!-- Dosage Numbers -->
+        <div class="dosage-grid">
+          <div class="dosage-card">
+            <span class="d-label">Application Rate</span>
+            <h3 id="dosagePerAcre">35.0 kg/acre</h3>
+            <span class="d-sub">Based on Soil Deficit</span>
+          </div>
+          <div class="dosage-card highlight">
+            <span class="d-label">Total Fertilizer Needed</span>
+            <h3 id="dosageTotalKg">70.0 kg</h3>
+            <span class="d-sub" id="dosageAreaSub">For 2.0 Acres</span>
+          </div>
+          <div class="dosage-card">
+            <span class="d-label">Standard Commercial Units</span>
+            <h3 id="dosageBags">1.4 Bags</h3>
+            <span class="d-sub">50 kg Bag Units</span>
+          </div>
+        </div>
+
+        <!-- Split Schedule -->
+        <div class="schedule-section">
+          <h4>📅 Split Application Schedule (Agronomic Timing)</h4>
+          <div class="schedule-timeline" id="scheduleTimeline">
+            <!-- Populated via script.js -->
+          </div>
+        </div>
+
+        <!-- Biofertilizer Alternatives -->
+        <div class="bio-section">
+          <h4>🌿 Eco-Friendly Bio-Fertilizer Alternatives</h4>
+          <div class="bio-card" id="bioCard">
+            <strong>• Bio-inoculant:</strong> <span id="bioName">Azotobacter / Rhizobium culture</span><br>
+            <strong>• Organic Input:</strong> <span id="bioSource">Well-decomposed Vermicompost or Farm Yard Manure (FYM)</span><br>
+            <strong>• Target Dosage:</strong> <span id="bioDose">5 tonnes FYM/acre or 2 tonnes Vermicompost/acre</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: 3D THREE.JS GLOBAL SOIL & CLIMATE EXPLORER
+  ========================================================================= -->
+  <section class="section" id="globe-section">
+    <div class="section-header">
+      <span class="section-tag">Interactive 3D Geospatial Engine</span>
+      <h2>🌍 3D Global Agricultural Earth Explorer</h2>
+      <p>Rotate the 3D planet with your mouse. Click anywhere on Earth to drop an agricultural sensor pointer, trigger shockwave ripples, and view regional soil taxonomy and fertilizer strategies.</p>
+    </div>
+
+    <div class="globe-container-card glass-panel">
+      <div class="globe-wrapper">
+        <canvas id="globe-3d"></canvas>
+        <canvas id="globe-2d-overlay"></canvas>
+        <div id="globe-popup-overlay">
+          <div class="globe-popup" id="globePopup"></div>
+        </div>
+      </div>
+      <div class="globe-footer-hint">
+        <span>🖱️ Drag to rotate Earth</span> • <span>🎯 Click on continents to drop GPS agro-pin</span> • <span>⚡ Auto-orbiting enabled</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: REAL-TIME IOT TELEMETRY SIMULATOR
+  ========================================================================= -->
+  <section class="section" id="iot-section">
+    <div class="section-header">
+      <span class="section-tag">Edge Hardware Node Telemetry</span>
+      <h2>📡 RS-485 Modbus RTU Agricultural Telemetry</h2>
+      <p>Simulates real-time sensor packets from industrial optical NPK soil probes, capacitive moisture sensors, and digital atmospheric gauges.</p>
+    </div>
+
+    <div class="panel glass-panel">
+      <div class="iot-controls-row">
+        <div class="form-group" style="margin-bottom:0; flex:1;">
+          <label>Select Agricultural Field Scenario:</label>
+          <select id="iotScenarioSelect" class="form-control" onchange="pollTelemetry()">
+            <option value="punjab_wheat">Punjab Gangetic Plain (Wheat Field, Intensive Cropping)</option>
+            <option value="cauvery_paddy">Cauvery Delta (Waterlogged Paddy Field, Phosphorus Fixation)</option>
+            <option value="deccan_cotton">Deccan Trap (Black Soil Cotton, Potassium Deficit)</option>
+            <option value="semi_arid_millets">Semi-Arid Dryland (Millets, Multi-Nutrient Stress)</option>
+          </select>
+        </div>
+        <button class="btn btn-secondary" onclick="pollTelemetry()" style="align-self: flex-end;">
+          <span>🔄 Poll Live Sensor Packet</span>
+        </button>
+      </div>
+
+      <!-- Live Packet Terminal -->
+      <div class="packet-terminal">
+        <div class="terminal-bar">
+          <span class="term-dot red"></span>
+          <span class="term-dot yellow"></span>
+          <span class="term-dot green"></span>
+          <span class="term-title">RS-485 Modbus RTU Telemetry Frame (Baud 9600)</span>
+        </div>
+        <div class="terminal-body">
+          <div class="term-row"><span class="k">Node ID:</span> <span class="v" id="termNode">AGRI-NODE-VIT-01</span> &nbsp;|&nbsp; <span class="k">Protocol:</span> <span class="v">RS-485 Modbus RTU (FC: 0x03)</span></div>
+          <div class="term-row"><span class="k">Raw Hex Frame:</span> <code class="hex-code" id="termHex">01 03 06 000C 0023 0020 [CRC16]</code></div>
+          <div class="term-row"><span class="k">Signal (RSSI):</span> <span class="v" id="termRssi">-58 dBm</span> &nbsp;|&nbsp; <span class="k">Battery Health:</span> <span class="v" id="termBatt">94%</span></div>
+        </div>
+      </div>
+
+      <!-- Telemetry Live Gauges -->
+      <div class="telemetry-grid">
+        <div class="telemetry-card">
+          <span class="t-label">Nitrogen (N)</span>
+          <h3 id="tN">14.2 mg/kg</h3>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Phosphorous (P)</span>
+          <h3 id="tP">35.6 mg/kg</h3>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Potassium (K)</span>
+          <h3 id="tK">31.8 mg/kg</h3>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Soil Moisture</span>
+          <h3 id="tMoist">42.5%</h3>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Temperature</span>
+          <h3 id="tTemp">25.4 °C</h3>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Humidity</span>
+          <h3 id="tHum">62.0%</h3>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Soil pH</span>
+          <h3 id="tPH">7.1</h3>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">Rainfall</span>
+          <h3 id="tRain">55.0 mm</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: ACADEMIC & EPICS COMMUNITY IMPACT
+  ========================================================================= -->
+  <section class="section" id="impact">
+    <div class="section-header">
+      <span class="section-tag">Engineering Projects In Community Service</span>
+      <h2>🤝 EPICS Community Alignment & Environmental Impact</h2>
+      <p>Bridging the agricultural scientific divide for smallholder farmers across rural farming communities.</p>
+    </div>
+
+    <div class="impact-cards-grid">
+      <div class="impact-card glass-panel">
+        <div class="impact-icon">💰</div>
+        <h3>Farmer Economic Relief</h3>
+        <p>Eliminates blind over-purchasing of synthetic Urea and DAP, delivering a direct cost savings of <strong>₹2,500 to ₹6,000 per acre</strong> every cultivation cycle.</p>
+      </div>
+
+      <div class="impact-card glass-panel">
+        <div class="impact-icon">🌱</div>
+        <h3>Soil Health Restoration</h3>
+        <p>Halts widespread chemical acidification and secondary salinization by balancing nutrient deficits with green manure and bio-fertilizers.</p>
+      </div>
+
+      <div class="impact-card glass-panel">
+        <div class="impact-icon">💧</div>
+        <h3>Aquifer & Groundwater Protection</h3>
+        <p>Prevents dangerous nitrate leaching into rural drinking wells and stops synthetic phosphorus runoff from triggering algal eutrophication in village water bodies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+  ========================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="brand">
+          <span class="brand-icon">🌱</span>
+          <span class="brand-title">TerraAI</span>
+        </div>
+        <p>AI-Based Fertilizer Recommendation System Using Soil Nutrient Analysis and Crop Type Prediction.<br>Developed for EPICS (Engineering Projects In Community Service) & Precision Agriculture Research.</p>
+      </div>
+      <div class="footer-right">
+        <a href="http://localhost:8501" target="_blank" class="footer-link">Open Streamlit Dashboard</a>
+        <a href="http://localhost:5173" target="_blank" class="footer-link">Developer Portfolio (Mahesh P Pai)</a>
+        <a href="https://github.com/MAHESHPPAI" target="_blank" class="footer-link">GitHub Repository</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TerraAI Platform • Integrated with Three.js WebGL, Scikit-Learn & Computer Vision.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SHADERS FOR THREE.JS 3D GLOBE
+  ========================================================================= -->
+  <script type="x-shader/x-fragment" id="fragment-shader-map">
+    uniform sampler2D u_map_tex;
+    varying float vOpacity;
+    varying vec2 vUv;
+    void main() {
+        vec3 color = texture2D(u_map_tex, vUv).rgb;
+        color -= .2 * length(gl_PointCoord.xy - vec2(.5));
+        float dot = 1. - smoothstep(.38, .4, length(gl_PointCoord.xy - vec2(.5)));
+        if (dot < 0.5) discard;
+        gl_FragColor = vec4(color, dot * vOpacity);
+    }
+  </script>
+
+  <script type="x-shader/x-vertex" id="vertex-shader-map">
+    uniform sampler2D u_map_tex;
+    uniform float u_dot_size;
+    uniform float u_time_since_click;
+    uniform vec3 u_pointer;
+    #define PI 3.14159265359
+    varying float vOpacity;
+    varying vec2 vUv;
+    void main() {
+        vUv = uv;
+        float visibility = step(.2, texture2D(u_map_tex, uv).r);
+        gl_PointSize = visibility * u_dot_size;
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        vOpacity = (1. / length(mvPosition.xyz) - .7);
+        vOpacity = clamp(vOpacity, .03, 1.);
+        float t = u_time_since_click - .1;
+        t = max(0., t);
+        float max_amp = .15;
+        float dist = 1. - .5 * length(position - u_pointer);
+        float damping = 1. / (1. + 20. * t);
+        float delta = max_amp * damping * sin(5. * t * (1. + 2. * dist) - PI);
+        delta *= 1. - smoothstep(.8, 1., dist);
+        vec3 pos = position;
+        pos *= (1. + delta);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.);
+    }
+  </script>
+
+  <!-- External Libraries -->
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

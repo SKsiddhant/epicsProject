@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <title>Dark Mode Toggle</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="stage" id="stage">
+
+    <!-- =========================
+         PAGE STARS
+    ========================== -->
+    <div class="page-stars" id="pageStars"></div>
+
+
+    <!-- =========================
+         SHOOTING STARS
+    ========================== -->
+    <div class="shooting-stars">
+
+      <div
+        class="shooting"
+        style="
+          top:14%;
+          left:70%;
+          animation-duration:5.5s;
+          animation-delay:.2s;
+        "
+      ></div>
+
+      <div
+        class="shooting"
+        style="
+          top:26%;
+          left:40%;
+          animation-duration:8s;
+          animation-delay:.5s;
+        "
+      ></div>
+
+      <div
+        class="shooting"
+        style="
+          top:8%;
+          left:85%;
+          animation-duration:7s;
+          animation-delay:.8s;
+        "
+      ></div>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN SCENE
+    ========================== -->
+    <div class="scene">
+
+      <!-- LABEL -->
+      <div class="label">
+
+        <span
+          id="labelDay"
+          class="visible"
+        >
+          Light Mode
+        </span>
+
+        <span id="labelNight">
+          Dark Mode
+        </span>
+
+      </div>
+
+
+      <!-- =========================
+           MAIN TOGGLE
+      ========================== -->
+      <button
+        class="switch"
+        id="switchBtn"
+        aria-pressed="false"
+        aria-label="Toggle day and night mode"
+      >
+
+        <div class="track">
+
+          <!-- TRACK STARS -->
+          <div
+            class="stars"
+            id="trackStars"
+          ></div>
+
+
+          <div class="toggle-shooting-stars">
+            <span class="toggle-shooting s1"></span>
+            <span class="toggle-shooting s2"></span>
+            <span class="toggle-shooting s3"></span>
+          </div>
+
+          <!-- MOON -->
+          <div class="moon">
+
+            <div class="moon">🌙</div>
+
+          </div>
+
+
+          <!-- SUN -->
+          <div class="sun"></div>
+
+
+          <!-- =========================
+               FLYING BIRDS
+          ========================== -->
+          <div class="birds">
+
+            <svg
+              class="bird b1"
+              viewBox="0 0 14 8"
+              aria-hidden="true"
+            >
+              <path
+                class="wing"
+                d="M0 6 Q7 -2 14 6 Q7 3 0 6Z"
+                fill="#eef6ff"
+              />
+            </svg>
+
+
+            <svg
+              class="bird b2"
+              viewBox="0 0 14 8"
+              aria-hidden="true"
+            >
+              <path
+                class="wing"
+                d="M0 6 Q7 -2 14 6 Q7 3 0 6Z"
+                fill="#eef6ff"
+              />
+            </svg>
+
+
+            <svg
+              class="bird b3"
+              viewBox="0 0 14 8"
+              aria-hidden="true"
+            >
+              <path
+                class="wing"
+                d="M0 6 Q7 -2 14 6 Q7 3 0 6Z"
+                fill="#eef6ff"
+              />
+            </svg>
+
+          </div>
+
+
+          <!-- =========================
+               MOVING CLOUD
+          ========================== -->
+          <div class="clouds">
+
+            <div class="cloud-track">
+
+              <img
+                src="cloud2.png"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              >
+
+              <img
+                src="cloud2.png"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              >
+
+              <img
+              src="cloud2.png"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            >
+
+            <img
+            src="cloud2.png"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          >
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =========================
+             KNOB
+        ========================== -->
+        <div class="knob"></div>
+
+      </button>
+
+
+
+      <!-- =========================
+           REFLECTION
+      ========================== -->
+      <div
+        class="switch reflection"
+        id="reflectionEl"
+        aria-hidden="true"
+      >
+
+        <div class="track">
+
+          <!-- REFLECTION STARS -->
+          <div
+            class="stars"
+            id="reflectionStars"
+          ></div>
+
+
+          <!-- REFLECTION MOON -->
+          <div class="moon">
+
+            <div class="moon">🌙</div>
+
+
+          </div>
+
+
+          <!-- REFLECTION SUN -->
+          <div class="sun"></div>
+
+
+          <!-- =========================
+               REFLECTION CLOUD
+          ========================== -->
+          <div class="clouds">
+
+            <div class="cloud-track">
+
+              <img
+                src="cloud.png"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              >
+
+              <img
+                src="cloud.png"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              >
+
+
+              <img
+              src="cloud2.png"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            >
+
+            <img
+            src="cloud2.png"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          >
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- REFLECTION KNOB -->
+        <div class="knob"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+  <script>
+
+    const stage =
+      document.getElementById('stage');
+
+    const btn =
+      document.getElementById('switchBtn');
+
+    const reflection =
+      document.getElementById('reflectionEl');
+
+    const labelDay =
+      document.getElementById('labelDay');
+
+    const labelNight =
+      document.getElementById('labelNight');
+
+
+    let isNight = false;
+
+
+
+    /* =================================
+       RANDOM STARS
+    ================================= */
+
+    function randomDots(container, count) {
+
+      let html = '';
+
+      for (let i = 0; i < count; i++) {
+
+        const x =
+          Math.random() * 100;
+
+        const y =
+          Math.random() * 100;
+
+        const delay =
+          (Math.random() * 3).toFixed(2);
+
+        html += `
+          <span
+            style="
+              left:${x}%;
+              top:${y}%;
+              animation-delay:${delay}s;
+            "
+          ></span>
+        `;
+
+      }
+
+      container.innerHTML = html;
+
+    }
+
+
+
+    /* PAGE STARS */
+    randomDots(
+      document.getElementById('pageStars'),
+      50
+    );
+
+
+    /* TOGGLE STARS */
+    randomDots(
+      document.getElementById('trackStars'),
+      14
+    );
+
+
+    /* REFLECTION STARS */
+    randomDots(
+      document.getElementById('reflectionStars'),
+      14
+    );
+
+
+
+    /* =================================
+       DAY / NIGHT STATE
+    ================================= */
+
+    function setState(night) {
+
+      isNight = night;
+
+
+      /* BODY */
+      document.body.classList.toggle(
+        'night',
+        night
+      );
+
+
+      /* STAGE */
+      stage.classList.toggle(
+        'night',
+        night
+      );
+
+
+      /* MAIN BUTTON */
+      btn.classList.toggle(
+        'night',
+        night
+      );
+
+      btn.classList.toggle(
+        'on',
+        night
+      );
+
+
+      /* REFLECTION */
+      reflection.classList.toggle(
+        'night',
+        night
+      );
+
+      reflection.classList.toggle(
+        'on',
+        night
+      );
+
+
+      /* ACCESSIBILITY */
+      btn.setAttribute(
+        'aria-pressed',
+        night ? 'true' : 'false'
+      );
+
+
+      /* LABEL */
+      labelDay.classList.toggle(
+        'visible',
+        !night
+      );
+
+      labelNight.classList.toggle(
+        'visible',
+        night
+      );
+
+    }
+
+
+
+    /* =================================
+       CLICK
+    ================================= */
+
+    btn.addEventListener(
+      'click',
+      () => {
+
+        setState(!isNight);
+
+      }
+    );
+
+
+
+    /* =================================
+       KEYBOARD
+    ================================= */
+
+    btn.addEventListener(
+      'keydown',
+      (e) => {
+
+        if (
+          e.key === 'Enter' ||
+          e.key === ' '
+        ) {
+
+          e.preventDefault();
+
+          setState(!isNight);
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+{
+  "crop_model": {
+    "model_name": "Random Forest Classifier (Crop)",
+    "accuracy": 0.9909,
+    "cv_mean": 0.9909,
+    "cv_std": 0.0025,
+    "features": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "ph",
+      "rainfall"
+    ],
+    "feature_importances": {
+      "N": 0.1164,
+      "P": 0.1474,
+      "K": 0.1862,
+      "temperature": 0.075,
+      "humidity": 0.2012,
+      "ph": 0.0543,
+      "rainfall": 0.2194
+    },
+    "unique_crops": [
+      "apple",
+      "banana",
+      "blackgram",
+      "chickpea",
+      "coconut",
+      "coffee",
+      "cotton",
+      "grapes",
+      "jute",
+      "kidneybeans",
+      "lentil",
+      "maize",
+      "mango",
+      "mothbeans",
+      "mungbean",
+      "muskmelon",
+      "orange",
+      "papaya",
+      "pigeonpeas",
+      "pomegranate",
+      "rice",
+      "watermelon"
+    ]
+  },
+  "fertilizer_model": {
+    "model_name": "Random Forest Classifier (Fertilizer)",
+    "accuracy": 0.9893,
+    "cv_mean": 0.9921,
+    "cv_std": 0.0057,
+    "features": [
+      "Temperature",
+      "Humidity",
+      "Moisture",
+      "Soil_Type_Code",
+      "Crop_Type_Code",
+      "Nitrogen",
+      "Potassium",
+      "Phosphorous"
+    ],
+    "feature_importances": {
+      "Temperature": 0.0435,
+      "Humidity": 0.1106,
+      "Moisture": 0.1051,
+      "Soil_Type_Code": 0.0065,
+      "Crop_Type_Code": 0.0086,
+      "Nitrogen": 0.2293,
+      "Potassium": 0.304,
+      "Phosphorous": 0.1925
+    },
+    "confusion_matrix": [
+      [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        40,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        39,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        38,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40
+      ]
+    ],
+    "classes": [
+      "10-26-26",
+      "14-35-14",
+      "17-17-17",
+      "20-20",
+      "28-28-0",
+      "DAP",
+      "Urea"
+    ]
+  }
+}
