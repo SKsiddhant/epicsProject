@@ -1,5 +1,5 @@
 # AI-Based Fertilizer Recommendation System
-# Requirements & Dependencies
+# Requirements for Streamlit Community Cloud & Local Deployment
 
 numpy>=1.24.0
 pandas>=2.0.0
@@ -9,5 +9,7 @@ streamlit>=1.28.0
 plotly>=5.17.0
 matplotlib>=3.8.0
 seaborn>=0.13.0
-opencv-python>=4.8.0
+opencv-python-headless>=4.8.0
 Pillow>=10.0.0
+fastapi>=0.104.0
+uvicorn>=0.24.0

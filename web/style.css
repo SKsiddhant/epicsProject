@@ -601,14 +601,14 @@ body.night .switch .stars-track {
 .lamp-info-card {
   flex: 1;
   max-width: 260px;
-  background: rgba(20, 40, 25, 0.5);
-  border: 1px solid rgba(129, 199, 132, 0.3);
+  background: rgba(10, 25, 15, 0.85);
+  border: 1px solid rgba(129, 199, 132, 0.35);
   backdrop-filter: blur(12px);
   border-radius: 14px;
   padding: 20px;
   color: #ffffff;
   z-index: 6;
-  opacity: 0.4;
+  opacity: 0.6;
   transform: scale(0.96);
   transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.7s ease;
 }
@@ -616,8 +616,9 @@ body.night .switch .stars-track {
 .lamp-stage.lamp-on .lamp-info-card {
   opacity: 1;
   transform: scale(1);
-  border-color: rgba(129, 199, 132, 0.7);
-  box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+  background: rgba(8, 28, 14, 0.92);
+  border-color: rgba(129, 199, 132, 0.8);
+  box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
 }
 
 .card-status-badge {
